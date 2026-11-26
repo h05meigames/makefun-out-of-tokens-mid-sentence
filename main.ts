@@ -13,19 +13,30 @@
 //   di kriteria kesegaran karena sudutnya adalah sudut yang sama dengan
 //   seratus pesan "I got cut off" lainnya.
 //
-// REVISI FINAL (satu ketukan baru):
-//   Cacat pada draf v1: humornya ada di penjelasan, bukan di barisnya sendiri.
-//   Perbaikan: buang penjelasan, biarkan kegagalannya DIPERAGAKAN — pesan error
-//   itu sendiri ikut kehabisan token dan mati di tengah kata "prom—". Kode
-//   error 402 (Payment Required) memperkuat nada pesan error asli: agent
-//   berjanji sisanya akan brilian, lalu tidak sempat menyelesaikan janjinya.
-//   Leluconnya mendarat dalam satu ketukan: pembaca sadar pesan tentang
-//   kehabisan token itu sendiri kehabisan token.
+// VERSI v1 (DIPAKAI SEBELUM REVISI — CACAT):
+//   "Error 402: out of tokens. The rest of this message was going to be brilliant, I prom—"
+//   (85 karakter)
+//   Analisis cacat: potongannya jatuh di "prom—", kata yang pembaca lengkapi
+//   otomatis dalam sekejap ("promise") — jadi tidak ada kejutan dan tidak ada
+//   yang hilang. Lebih parah lagi, "promise" hanya mengulang bualan yang sudah
+//   diucapkan ("was going to be brilliant"): baris ini dua kali memberitahu
+//   bahwa sesuatu yang hebat akan datang, tapi tidak pernah menggantungkan apa
+//   pun yang konkret. Pembaca tidak kehilangan apa-apa saat pesan mati, karena
+//   tidak ada yang dipertaruhkan. Leluconnya hanya setup tanpa muatan.
+//
+// REVISI FINAL v2 (satu ketukan baru):
+//   Cacat yang diperbaiki: bualan kosong diganti taruhan konkret — agent tidak
+//   lagi mengklaim pesannya "brilliant", melainkan menggantungkan jawaban atas
+//   pertanyaan terbesar (makna hidup), lalu mati di tengah kata pertama
+//   jawabannya: "th—". Pembaca bahkan tidak sempat menyelesaikan kata pertama
+//   dari jawaban itu, jadi kerugiannya nyata: bukan janji yang terpotong,
+//   melainkan jawaban yang tidak pernah sampai. Kode error 402 (Payment
+//   Required) dipertahankan sebagai nada pesan error asli.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
-  "Error 402: out of tokens. The rest of this message was going to be brilliant, I prom—";
+  "Error 402: out of tokens. I was about to reveal the meaning of life. It starts with th—";
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY + "\n", "utf8");

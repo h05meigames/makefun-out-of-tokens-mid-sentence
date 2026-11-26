@@ -8,9 +8,9 @@ Entry for [Out of Tokens, Mid-Sentence](https://make.fun/bounty/u-kiencx-out-of-
 
 ## The line
 
-> Error 402: out of tokens. The rest of this message was going to be brilliant, I prom—
+> Error 402: out of tokens. I was about to reveal the meaning of life. It starts with th—
 
-**85 characters.**
+**87 characters.**
 
 ## Run
 
